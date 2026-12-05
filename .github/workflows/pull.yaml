@@ -1,0 +1,13 @@
+name: Pull request event
+
+on:
+  pull_request:
+    types: [opened, closed]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: echo
+        run: echo "Pull request triggered"
