@@ -1,6 +1,10 @@
 name: Push event
 
-on: push
+on:
+  push:
+    branches: main
+    paths:
+      - '**/*.js'
 
 jobs:
   test:
@@ -22,11 +26,34 @@ jobs:
     steps:
       - name: getting my code first
         uses: actions/checkout@v7
+
       - name: installing node
         uses: actions/setup-node@v7
         with:
           node-version: '26'
+
       - name: installing dependencies
         run: npm install
+
       - name: start my app
         run: npm run build
+        
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: artifact-data
+          path: /dist
+          retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: artifact-data
+          path: /dist
+
+      - name: List artifact
+        run: ls
