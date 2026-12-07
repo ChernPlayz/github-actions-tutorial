@@ -42,7 +42,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: artifact-data
-          path: /dist
+          path: dist
           retention-days: 7
 
   deploy:
@@ -53,7 +53,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: artifact-data
-          path: /dist
+          path: dist
 
       - name: List artifact
-        run: ls
+        run: ls -la dist
