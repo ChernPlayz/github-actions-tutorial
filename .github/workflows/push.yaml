@@ -34,6 +34,11 @@ jobs:
         with:
           node-version: '26'
 
+      - name: caching the dependency
+        id: npm-cache-dir
+        shell: bash
+        run: echo "dir=$(npm config get cache)" >> ${GITHUB_OUTPUT}
+
       - name: installing dependencies
         run: npm install
 
