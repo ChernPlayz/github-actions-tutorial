@@ -49,7 +49,7 @@ jobs:
 
       - name: Get the name of the output file
         id: artifact-name
-        run: find build -type f -execdir echo 'artifact-data={}' >> $GITHUB_OUTPUT';'
+        run: find build -type f -execdir echo 'artifact-data={}' \; >> "$GITHUB_OUTPUT"
 
   deploy:
     needs: build
