@@ -35,9 +35,13 @@ jobs:
           node-version: '26'
 
       - name: caching the dependency
+        uses: actions/cache@v6
         id: npm-cache-dir
-        shell: bash
-        run: echo "dir=$(npm config get cache)" >> ${GITHUB_OUTPUT}
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
 
       - name: installing dependencies
         run: npm install
