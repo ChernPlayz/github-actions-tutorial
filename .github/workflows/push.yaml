@@ -23,6 +23,8 @@ jobs:
   build:
     needs: test
     runs-on: ubuntu-latest
+    outputs:
+      artifact-data: ${{ steps.artifact-name.outputs.artifact-data }}
     steps:
       - name: getting my code first
         uses: actions/checkout@v7
@@ -44,6 +46,10 @@ jobs:
           name: artifact-data
           path: build
           retention-days: 7
+
+      - name: Get the name of the output file
+        id: artifact-name
+        run: find build -type f -execdir echo 'artifact-data={}' >> $GITHUB_OUTPUT';'
 
   deploy:
     needs: build
