@@ -56,7 +56,7 @@ jobs:
           path: build
           retention-days: 7
 
-      - name: Get the name of the output file
+      - name: Get the output file name
         id: artifact-name
         run: find build -type f -execdir echo 'artifact-data={}' \; >> "$GITHUB_OUTPUT"
 
