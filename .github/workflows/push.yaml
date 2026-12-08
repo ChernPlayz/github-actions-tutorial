@@ -63,3 +63,6 @@ jobs:
 
       - name: List artifact
         run: ls -la build
+
+      - name: Getting artifact file name
+        run: echo ${{ needs.build.outputs.artifact-data }}
