@@ -7,9 +7,19 @@ on:
         required: false
         default: dist
         type: string
+    secrets:
+      password:
+        required: false
+    outputs:
+      result:
+        description: Result
+        value: ${{ jobs.deploy.outputs.outcome }}
+
 jobs:
   deploy:
     runs-on: ubuntu-slim
+    outputs:
+      outcome: ${{ steps.set-result.outputs.step-result }}
     steps:
       - name: get artifact
         uses: actions/download-artifact@v8
@@ -17,3 +27,6 @@ jobs:
           name: ${{ inputs.artifact-name }}
       - name: list artifact name
         run: ls -la
+      - name: Set output
+        id: set-result
+        run: echo "step-result=success" >> $GITHUB_OUTPUT
