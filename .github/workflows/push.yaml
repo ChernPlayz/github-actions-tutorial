@@ -22,6 +22,9 @@ jobs:
       - name: Output cache info
         run: echo "Cache used:" ${{ steps.setup-dependencies.outputs.used-cache }}
 
+      - name: Output from JS custom action
+        uses: ./.github/actions/js-custom-action
+
       - name: Test app
         run: npm test
 
