@@ -31,6 +31,10 @@ jobs:
 
       - name: testing app
         run: npm test
+  
+  call-reuse:
+    needs: test
+    uses: ./.github/workflows/reuse.yaml
 
   build:
     needs: test
@@ -59,10 +63,7 @@ jobs:
 
       - name: start my app
         run: npm run build
-      
-      - name: reusable workflow
-        uses: ./.github/workflows/reuse.yaml
-        
+
       - name: Upload build artifacts
         uses: actions/upload-artifact@v7
         with:
