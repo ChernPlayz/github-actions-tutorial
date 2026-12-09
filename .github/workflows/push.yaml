@@ -10,6 +10,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
+      - name: Getting code
+        uses: actions/checkout@v7
+
       - name: Setting up dependencies
         uses: ./.github/actions/setup-dependencies
 
@@ -22,6 +25,9 @@ jobs:
     outputs:
       artifact-data: ${{ steps.artifact-name.outputs.artifact-data }}
     steps:
+      - name: Getting code
+        uses: actions/checkout@v7
+
       - name: Setting up dependencies
         uses: ./.github/actions/setup-dependencies
 
