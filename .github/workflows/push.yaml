@@ -31,7 +31,7 @@ jobs:
 
       - name: testing app
         run: npm test
-        
+
   build:
     needs: test
     runs-on: ubuntu-latest
@@ -75,6 +75,9 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - name: reusable workflow
+        uses: ./.github/workflows/reuse.yaml
+
       - name: Download build artifacts
         uses: actions/download-artifact@v8
         with:
