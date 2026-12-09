@@ -13,20 +13,22 @@ on:
     outputs:
       result:
         description: Result
-        value: ${{ jobs.deploy.outputs.outcome }}
+        value: ${{ jobs.deploy-reusable.outputs.outcome }}
 
 jobs:
-  deploy:
+  deploy-reusable:
     runs-on: ubuntu-slim
     outputs:
       outcome: ${{ steps.set-result.outputs.step-result }}
     steps:
-      - name: get artifact
+      - name: Download build artifacts
         uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.artifact-name }}
-      - name: list artifact name
-        run: ls -la
+
+      - name: List artifact name
+        run: ls -la build
+
       - name: Set output
         id: set-result
         run: echo "step-result=success" >> $GITHUB_OUTPUT

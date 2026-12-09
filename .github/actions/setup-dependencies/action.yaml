@@ -1,0 +1,24 @@
+name: Setup dependencies
+description: Installing and caching dependencies
+runs:
+  using: 'composite'
+  steps:
+    - name: Getting code
+      uses: actions/checkout@v7
+
+    - name: Installing node
+      uses: actions/setup-node@v7
+      with:
+        node-version: '26'
+
+    - name: Caching dependencies
+      uses: actions/cache@v6
+      with:
+        path: ~/.npm
+        key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+        restore-keys: |
+          ${{ runner.os }}-node-
+
+    - name: Installing dependencies
+      shell: bash
+      run: npm ci

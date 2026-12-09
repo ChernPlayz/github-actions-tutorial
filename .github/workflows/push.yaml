@@ -10,26 +10,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: getting my code first
-        uses: actions/checkout@v7
+      - name: Setting up dependencies
+        uses: ./.github/actions/setup-dependencies
 
-      - name: installing node
-        uses: actions/setup-node@v7
-        with:
-          node-version: '26'
-
-      - name: caching the dependency
-        uses: actions/cache@v6
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
-
-      - name: installing dependencies
-        run: npm install
-
-      - name: testing app
+      - name: Test app
         run: npm test
 
   build:
@@ -38,26 +22,10 @@ jobs:
     outputs:
       artifact-data: ${{ steps.artifact-name.outputs.artifact-data }}
     steps:
-      - name: getting my code first
-        uses: actions/checkout@v7
+      - name: Setting up dependencies
+        uses: ./.github/actions/setup-dependencies
 
-      - name: installing node
-        uses: actions/setup-node@v7
-        with:
-          node-version: '26'
-
-      - name: caching the dependency
-        uses: actions/cache@v6
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
-
-      - name: installing dependencies
-        run: npm install
-
-      - name: start my app
+      - name: Build app
         run: npm run build
 
       - name: Upload build artifacts
@@ -67,7 +35,7 @@ jobs:
           path: build
           retention-days: 7
 
-      - name: Get the output file name
+      - name: Get output file name
         id: artifact-name
         run: find build -type f -execdir echo 'artifact-data={}' \; >> "$GITHUB_OUTPUT"
 
