@@ -15,12 +15,13 @@ jobs:
 
       - name: Setting up dependencies
         id: setup-dependencies
-        uses: ./.github/actions/setup-dependencies
+        uses: ChernPlayz/setup-dependencies-action@v1
         with:
           caching: false
         
       - name: Output cache info
-        run: echo "Cache used:" ${{ steps.setup-dependencies.outputs.used-cache }}
+        run: |
+          echo "Cache used: ${{ steps.setup-dependencies.outputs.used-cache }}"
 
       - name: Output from JS custom action
         uses: ./.github/actions/js-custom-action
