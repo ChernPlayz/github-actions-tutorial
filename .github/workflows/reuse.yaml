@@ -27,7 +27,7 @@ jobs:
           name: ${{ inputs.artifact-name }}
 
       - name: List artifact name
-        run: ls -la build
+        run: ls -la
 
       - name: Set output
         id: set-result

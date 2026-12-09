@@ -1,5 +1,10 @@
 name: Setup dependencies
 description: Installing and caching dependencies
+inputs:
+  caching:
+    description: 'Whether to cache dependencies or not'
+    required: false
+    default: true
 runs:
   using: 'composite'
   steps:
@@ -9,6 +14,8 @@ runs:
         node-version: '26'
 
     - name: Caching dependencies
+      if: inputs.caching == 'true'
+      id: cache
       uses: actions/cache@v6
       with:
         path: ~/.npm
@@ -17,5 +24,6 @@ runs:
           ${{ runner.os }}-node-
 
     - name: Installing dependencies
+      if: steps.cache.outputs.cache-hit != 'true' || inputs.caching != 'true'
       shell: bash
       run: npm ci

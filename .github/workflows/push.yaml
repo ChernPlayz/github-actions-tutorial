@@ -30,6 +30,8 @@ jobs:
 
       - name: Setting up dependencies
         uses: ./.github/actions/setup-dependencies
+        with:
+          caching: false
 
       - name: Build app
         run: npm run build
