@@ -31,10 +31,6 @@ jobs:
 
       - name: testing app
         run: npm test
-  
-  call-reuse:
-    needs: test
-    uses: ./.github/workflows/reuse.yaml
 
   build:
     needs: test
@@ -74,6 +70,12 @@ jobs:
       - name: Get the output file name
         id: artifact-name
         run: find build -type f -execdir echo 'artifact-data={}' \; >> "$GITHUB_OUTPUT"
+  
+  call-reuse:
+    needs: build
+    uses: ./.github/workflows/reuse.yaml
+    with:
+      artifact-name: artifact-data
 
   deploy:
     needs: build
