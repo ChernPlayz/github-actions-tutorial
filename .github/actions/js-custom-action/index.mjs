@@ -1,6 +1,6 @@
-const core = require("@actions/core");
-const exec = require("@actions/exec");
-const github = require("@actions/github");
+import core from "@actions/core"
+import exec from "@actions/exec"
+import github from "@actions/github"
 
 function execute() {
   core.notice("Hello, World!");
