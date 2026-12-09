@@ -2,4 +2,4 @@ name: js-custom-action
 description: A simple JS custom action
 runs:
   using: 'node24'
-  main: index.js
+  main: index.mjs
