@@ -5,6 +5,10 @@ inputs:
     description: 'Whether to cache dependencies or not'
     required: false
     default: true
+outputs:
+  used-cache:
+    description: 'Whether cache was used or not'
+    value: ${{ steps.install.outputs.cache }}
 runs:
   using: 'composite'
   steps:
@@ -25,5 +29,8 @@ runs:
 
     - name: Installing dependencies
       if: steps.cache.outputs.cache-hit != 'true' || inputs.caching != 'true'
+      id: install
       shell: bash
-      run: npm ci
+      run: |
+        npm ci
+        echo "cache='${{ inputs.caching }}'" >> $GITHUB_OUTPUT
