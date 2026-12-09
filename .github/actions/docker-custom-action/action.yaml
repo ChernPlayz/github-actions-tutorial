@@ -1,0 +1,12 @@
+name: docker-custom-action
+description: A simple Docker custom action
+inputs:
+  name:
+    description: 'Name to greet'
+    required: false
+    default: 'World'
+runs:
+  using: 'docker'
+  image: 'Dockerfile'
+  args:
+    - ${{ inputs.name }}

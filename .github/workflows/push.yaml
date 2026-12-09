@@ -25,6 +25,11 @@ jobs:
       - name: Output from JS custom action
         uses: ./.github/actions/js-custom-action
 
+      - name: Output from Docker custom action
+        uses: ./.github/actions/docker-custom-action
+        with:
+          name: 'Chern'
+
       - name: Test app
         run: npm test
 
