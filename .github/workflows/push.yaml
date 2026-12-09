@@ -59,6 +59,9 @@ jobs:
 
       - name: start my app
         run: npm run build
+      
+      - name: reusable workflow
+        uses: ./.github/workflows/reuse.yaml
         
       - name: Upload build artifacts
         uses: actions/upload-artifact@v7
@@ -75,9 +78,6 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - name: reusable workflow
-        uses: ./.github/workflows/reuse.yaml
-
       - name: Download build artifacts
         uses: actions/download-artifact@v8
         with:
