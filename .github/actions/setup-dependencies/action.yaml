@@ -18,10 +18,10 @@ runs:
       id: cache
       uses: actions/cache@v6
       with:
-        path: ~/.npm
-        key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+        path: node_modules
+        key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
         restore-keys: |
-          ${{ runner.os }}-node-
+          ${{ runner.os }}-node-modules-
 
     - name: Installing dependencies
       if: steps.cache.outputs.cache-hit != 'true' || inputs.caching != 'true'
