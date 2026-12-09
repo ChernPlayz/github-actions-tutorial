@@ -5,7 +5,7 @@ on:
       artifact-name:
         description: name of the artifact
         required: false
-        default: dist
+        default: build
         type: string
     secrets:
       password:

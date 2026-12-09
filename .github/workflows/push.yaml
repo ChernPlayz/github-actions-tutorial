@@ -45,7 +45,7 @@ jobs:
 
       - name: Get output file name
         id: artifact-name
-        run: find build -type f -execdir echo 'artifact-data={}' \; >> "$GITHUB_OUTPUT"
+        run: find build -type f -execdir echo 'artifact-data={}' \; -quit >> "$GITHUB_OUTPUT"
 
   call-reuse:
     needs: build
